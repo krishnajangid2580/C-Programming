@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://kit.fontawesome.com/e98ca68c2a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>C Programming Assignments</h1>
+            <h4>Krishna Jangid - BCA First Semester - Dezyne &Eacute;cole College</h4>
+        </div>
+        <div class="main">
+            <div class="left-pane">
+                <ul class="menu">
+                    <li onclick="loadFile(filenames[0], quesNames[0])">Program1</li>
+                    <li onclick="loadFile(filenames[1], quesNames[1])">Program2</li>
+                    <li onclick="loadFile(filenames[2], quesNames[2])">Program3</li>
+                    <li onclick="loadFile(filenames[3], quesNames[3])">Program4</li>
+                    <li onclick="loadFile(filenames[4], quesNames[4])">Program5</li>
+                    <li onclick="loadFile(filenames[5], quesNames[5])">Program6</li>
+                    <li onclick="loadFile(filenames[6], quesNames[6])">Program7</li>
+                    <li onclick="loadFile(filenames[7], quesNames[7])">Program8</li>
+                    <li onclick="loadFile(filenames[8], quesNames[8])">Program9</li>
+                    <li onclick="loadFile(filenames[9], quesNames[9])">Program10</li>
+                    <li onclick="loadFile(filenames[10], quesNames[10])">Program11</li>
+                    <li onclick="loadFile(filenames[11], quesNames[11])">Program12</li>
+                    <li onclick="loadFile(filenames[12], quesNames[12])">Program13</li>
+                    <li onclick="loadFile(filenames[13], quesNames[13])">Program14</li>
+                    <li onclick="loadFile(filenames[14], quesNames[14])">Program15</li>
+                    <li onclick="loadFile(filenames[15], quesNames[15])">Program16</li>
+                    <li onclick="loadFile(filenames[16], quesNames[16])">Program17</li>
+                    <li onclick="loadFile(filenames[17], quesNames[17])">Program18</li>
+                    <li onclick="loadFile(filenames[18], quesNames[18])">Program19</li>
+                    <li onclick="loadFile(filenames[19], quesNames[19])">Program20</li>
+
+                </ul>
+            </div>
+            <div class="right-pane">
+                <div class="question" id="question"></div>
+                <div class="output">
+                    <pre id="output"></pre>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div class="footer-content">&copy; 2026. Design & Developed By - Krishna Jangid</div>
+            <div class="footer-links">
+                <a href="tel:+917073100840" target="_blank"><i class="fas fa-phone"></i></a>
+                <a href="https://wa.me/7073100840" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:krishnajangid2580@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/krishnajangid2580" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/krishna-jangid-8815ba426/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p></p>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    
+    let filenames = ["programs/Program1.c", "programs/Program2.c", "programs/Program3.c", "programs/Program4.c", "programs/Program5.c", "programs/Program6.c", "programs/Program7.c", "programs/Program8.c", "programs/Program9.c", "programs/Program10.c","programs/Program11.c","programs/Program12.c","programs/Program13.c","programs/Program14.c","programs/Program15.c","programs/Program16.c","programs/Program17.c","programs/Program18.c","programs/Program19.c","programs/Program20.c"];
+
+    let quesNames = ["Write a program to calculate student marks, total marks, percentage and division.", "Write a program to check whether a number is a one-digit, two-digit or three-digit number.", "Write a menu-driven program to calculate the discount and net price of a television.", "Write a program to check whether a number is a palindrome or not.", "Write a program to check whether a number is prime or not.", "Write a program to display all Armstrong numbers within a given limit.", "Write a program to print a diamond pattern using the character X.", "Write a program to convert a decimal number into binary.", "Write a program to find the first and second maximum elements in an array.", "Write a menu-driven program to perform Linear Search and Binary Search on an array.", "Write a program to insert a new element at a specified position in an array.", "Write a menu-driven program to sort array elements using Selection Sort and Bubble Sort.", "Write a program to display unique and prime elements of an array.", "Write a program to display all consecutive digit substrings of a given number.", "Write a program to multiply two matrices.", "Write a program to calculate the sum of each row of a matrix.", "Write a program to calculate the sum of each column of a matrix.", "Write a program to display all possible substrings of a given string.", "Write a program to print the reverse of cubes of natural numbers.", "Write a program to print the Fibonacci series up to the entered limit."];
+    function loadFile(filename, question) {
+    fetch(filename)
+    .then(response => {
+        if (!response.ok)
+            throw new Error("Cannot load file");
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById("question").textContent = question;
+        document.getElementById("output").textContent = data;
+    })
+    .catch(error => {
+        document.getElementById("output").textContent =
+            error.message;
+    });
+
+}
+
+</script>
